@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../models/karyawan.dart';
+import '../data/dummy_karyawan.dart';
 import 'cuti_notifier.dart';
 
 class RingkasanCutiPage extends StatelessWidget {
@@ -28,7 +28,9 @@ class RingkasanCutiPage extends StatelessWidget {
                   trailing: IconButton(
                     tooltip: 'Batalkan',
                     icon: const Icon(Icons.close),
-                    onPressed: () => context.read<CutiNotifier>().batalkan(nik),
+                    onPressed: () {
+                      context.read<CutiNotifier>().batalkan(nik);
+                    },
                   ),
                 );
               },

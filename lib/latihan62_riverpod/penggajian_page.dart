@@ -1,8 +1,7 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../models/karyawan.dart';
+import '../utils/format.dart';
 import 'gaji_detail_page.dart';
 import 'gaji_providers.dart';
 
@@ -16,9 +15,7 @@ class PenggajianPage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          'Penggajian (${penggajian.totalDiproses} diproses)',
-        ),
+        title: Text('Penggajian (${penggajian.totalDiproses} diproses)'),
         actions: [
           IconButton(
             tooltip: 'Refresh',
@@ -31,23 +28,14 @@ class PenggajianPage extends ConsumerWidget {
         ],
       ),
       body: daftarAsync.when(
-        loading: () => const Center(
-          child: CircularProgressIndicator(),
-        ),
+        loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stackTrace) => Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
-                Icons.error_outline,
-                color: Colors.red,
-                size: 48,
-              ),
+              const Icon(Icons.error_outline, color: Colors.red, size: 48),
               const SizedBox(height: 8),
-              Text(
-                '$error',
-                textAlign: TextAlign.center,
-              ),
+              Text('$error', textAlign: TextAlign.center),
               const SizedBox(height: 16),
               FilledButton(
                 onPressed: () {
@@ -70,15 +58,11 @@ class PenggajianPage extends ConsumerWidget {
                 color: sudah ? Colors.green : null,
               ),
               title: Text(k.nama),
-              subtitle: Text(
-                '${k.divisi} • ${formatRupiah(k.gajiPokok)}',
-              ),
+              subtitle: Text('${k.divisi} • ${formatRupiah(k.gajiPokok)}'),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => Navigator.push(
                 context,
-                MaterialPageRoute(
-                  builder: (_) => GajiDetailPage(nik: k.nik),
-                ),
+                MaterialPageRoute(builder: (_) => GajiDetailPage(nik: k.nik)),
               ),
             );
           },
@@ -91,13 +75,11 @@ class PenggajianPage extends ConsumerWidget {
             onPressed: !daftarAsync.hasValue || penggajian.isProcessing
                 ? null
                 : () => ref
-                    .read(penggajianProvider.notifier)
-                    .prosesSemua(daftarAsync.requireValue),
+                      .read(penggajianProvider.notifier)
+                      .prosesSemua(daftarAsync.requireValue),
             icon: const Icon(Icons.payments),
             label: Text(
-              penggajian.isProcessing
-                  ? 'Memproses...'
-                  : 'Proses Semua',
+              penggajian.isProcessing ? 'Memproses...' : 'Proses Semua',
             ),
           ),
         ),

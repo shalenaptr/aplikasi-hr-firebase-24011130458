@@ -4,6 +4,9 @@ import 'latihan61_provider/daftar_karyawan_page.dart';
 import 'latihan62_riverpod/penggajian_page.dart';
 import 'latihan63_bloc/login_bloc_page.dart';
 
+import 'pages/dokumen_page.dart';
+import 'pages/fcm_page.dart';
+
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -31,6 +34,17 @@ class HomePage extends StatelessWidget {
             leading: const Icon(Icons.lock),
             title: const Text('Latihan 6.3 — Login (Cubit)'),
             onTap: () => _buka(context, const LoginBlocPage()),
+          ),
+          const Divider(),
+          ListTile(
+            leading: const Icon(Icons.folder_open),
+            title: const Text('Dokumen Saya — Firebase Storage'),
+            onTap: () => _buka(context, const DokumenPage()),
+          ),
+          ListTile(
+            leading: const Icon(Icons.notifications),
+            title: const Text('Notifikasi FCM'),
+            onTap: () => _buka(context, const FcmPage()),
           ),
         ],
       ),

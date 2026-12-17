@@ -1,11 +1,12 @@
 import 'dart:math';
 
+import '../data/dummy_karyawan.dart';
 import '../models/karyawan.dart';
 
 class GajiApi {
   final _random = Random();
 
-  // Simulasi HTTP: tunggu 2 detik, gagal acak sekitar 25%
+  // Simulasi HTTP: tunggu 2 detik, gagal acak sekitar 25%.
   Future<List<Karyawan>> fetchDaftarGaji() async {
     await Future.delayed(const Duration(seconds: 2));
 

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../models/karyawan.dart';
+import '../utils/format.dart';
 import 'gaji_providers.dart';
 
 class GajiDetailPage extends ConsumerWidget {

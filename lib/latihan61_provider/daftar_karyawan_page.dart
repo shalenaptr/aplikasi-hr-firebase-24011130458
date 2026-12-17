@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../models/karyawan.dart';
+import '../data/dummy_karyawan.dart';
 import 'badge_cuti.dart';
 import 'cuti_notifier.dart';
 import 'ringkasan_cuti_page.dart';
@@ -27,8 +27,9 @@ class DaftarKaryawanPage extends StatelessWidget {
       ),
       body: ListView.builder(
         itemCount: dummyKaryawan.length,
-        itemBuilder: (context, index) =>
-            KaryawanCutiTile(karyawan: dummyKaryawan[index]),
+        itemBuilder: (context, index) {
+          return KaryawanCutiTile(karyawan: dummyKaryawan[index]);
+        },
       ),
     );
   }
@@ -41,7 +42,7 @@ class KaryawanCutiTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Tile hanya rebuild jika status cuti karyawan ini berubah
+    // Tile hanya rebuild jika status cuti karyawan ini berubah.
     final mengajukan = context.select<CutiNotifier, bool>(
       (n) => n.sudahMengajukan(karyawan.nik),
     );
@@ -51,13 +52,15 @@ class KaryawanCutiTile extends StatelessWidget {
       subtitle: Text('${karyawan.nik} • ${karyawan.divisi}'),
       trailing: mengajukan
           ? OutlinedButton(
-              onPressed: () =>
-                  context.read<CutiNotifier>().batalkan(karyawan.nik),
+              onPressed: () {
+                context.read<CutiNotifier>().batalkan(karyawan.nik);
+              },
               child: const Text('Batal'),
             )
           : FilledButton(
-              onPressed: () =>
-                  context.read<CutiNotifier>().ajukan(karyawan.nik),
+              onPressed: () {
+                context.read<CutiNotifier>().ajukan(karyawan.nik);
+              },
               child: const Text('Ajukan'),
             ),
     );
