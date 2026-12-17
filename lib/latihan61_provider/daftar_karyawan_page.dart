@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
+import '../models/karyawan.dart';
 import '../data/dummy_karyawan.dart';
 import 'badge_cuti.dart';
 import 'cuti_notifier.dart';

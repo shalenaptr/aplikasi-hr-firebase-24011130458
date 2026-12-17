@@ -8,33 +8,14 @@ class ProfilPage extends StatelessWidget {
   const ProfilPage({super.key});
 
   Future<void> _editNama(BuildContext context, String namaLama) async {
-    final c = TextEditingController(text: namaLama);
-
     final namaBaru = await showDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Edit Nama'),
-        content: TextField(
-          controller: c,
-          autofocus: true,
-          decoration: const InputDecoration(labelText: 'Nama baru'),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('Batal'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, c.text.trim()),
-            child: const Text('Simpan'),
-          ),
-        ],
-      ),
+      builder: (_) => EditNamaDialog(namaLama: namaLama),
     );
 
-    c.dispose();
-
-    if (namaBaru == null || namaBaru.isEmpty) return;
+    if (!context.mounted || namaBaru == null || namaBaru.isEmpty) {
+      return;
+    }
 
     try {
       await AuthService().updateNama(namaBaru);
@@ -92,6 +73,55 @@ class ProfilPage extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+class EditNamaDialog extends StatefulWidget {
+  final String namaLama;
+
+  const EditNamaDialog({super.key, required this.namaLama});
+
+  @override
+  State<EditNamaDialog> createState() => _EditNamaDialogState();
+}
+
+class _EditNamaDialogState extends State<EditNamaDialog> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.namaLama);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Edit Nama'),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        decoration: const InputDecoration(labelText: 'Nama baru'),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Batal'),
+        ),
+        FilledButton(
+          onPressed: () {
+            Navigator.pop(context, _controller.text.trim());
+          },
+          child: const Text('Simpan'),
+        ),
+      ],
     );
   }
 }
