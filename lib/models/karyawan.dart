@@ -1,99 +1,47 @@
-class Karyawan {
-  final String nik;
-  final String nama;
-  final String divisi;
-  final double gajiPokok;
+import 'package:cloud_firestore/cloud_firestore.dart';
 
+const daftarDivisi = ['Engineering', 'Finance', 'HR', 'Marketing', 'Sales'];
+
+class Karyawan {
   const Karyawan({
     required this.nik,
     required this.nama,
     required this.divisi,
     required this.gajiPokok,
+    required this.aktif,
+    required this.tanggalMasuk,
+    required this.skills,
   });
-}
 
-const List<Karyawan> dummyKaryawan = [
-  Karyawan(
-    nik: 'ENG-001',
-    nama: 'Budi Santoso',
-    divisi: 'Engineering',
-    gajiPokok: 9500000,
-  ),
-  Karyawan(
-    nik: 'SAL-002',
-    nama: 'Citra Dewi',
-    divisi: 'Sales',
-    gajiPokok: 7500000,
-  ),
-  Karyawan(
-    nik: 'HR-003',
-    nama: 'Dewi Kusuma',
-    divisi: 'HR',
-    gajiPokok: 6800000,
-  ),
-  Karyawan(
-    nik: 'ENG-004',
-    nama: 'Eko Prasetyo',
-    divisi: 'Engineering',
-    gajiPokok: 8700000,
-  ),
-  Karyawan(
-    nik: 'FIN-005',
-    nama: 'Fitri Handayani',
-    divisi: 'Finance',
-    gajiPokok: 7900000,
-  ),
-  Karyawan(
-    nik: 'SAL-006',
-    nama: 'Gilang Ramadhan',
-    divisi: 'Sales',
-    gajiPokok: 7200000,
-  ),
-  Karyawan(
-    nik: 'HR-007',
-    nama: 'Hana Pertiwi',
-    divisi: 'HR',
-    gajiPokok: 6500000,
-  ),
-  Karyawan(
-    nik: 'FIN-008',
-    nama: 'Indra Wijaya',
-    divisi: 'Finance',
-    gajiPokok: 8100000,
-  ),
-  Karyawan(
-    nik: 'ENG-009',
-    nama: 'Joko Susilo',
-    divisi: 'Engineering',
-    gajiPokok: 10200000,
-  ),
-  Karyawan(
-    nik: 'SAL-010',
-    nama: 'Kartika Sari',
-    divisi: 'Sales',
-    gajiPokok: 7000000,
-  ),
-];
+  final String nik;
+  final String nama;
+  final String divisi;
+  final int gajiPokok;
+  final bool aktif;
+  final DateTime tanggalMasuk;
+  final List<String> skills;
 
-// Mencari karyawan berdasarkan NIK
-Karyawan? cariKaryawan(String nik) {
-  for (final k in dummyKaryawan) {
-    if (k.nik == nik) return k;
-  }
-  return null;
-}
-
-// Format angka menjadi Rupiah
-String formatRupiah(double value) {
-  final s = value.toStringAsFixed(0);
-  final buffer = StringBuffer();
-
-  for (int i = 0; i < s.length; i++) {
-    if (i > 0 && (s.length - i) % 3 == 0) {
-      buffer.write('.');
-    }
-    buffer.write(s[i]);
+  factory Karyawan.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
+    final d = doc.data()!;
+    return Karyawan(
+      nik: doc.id,
+      nama: d['nama'] as String,
+      divisi: d['divisi'] as String,
+      gajiPokok: (d['gajiPokok'] as num).toInt(),
+      aktif: d['aktif'] as bool? ?? true,
+      tanggalMasuk: (d['tanggalMasuk'] as Timestamp).toDate(),
+      skills: List<String>.from(d['skills'] as List? ?? const []),
+    );
   }
 
-  return 'Rp $buffer';
+  Map<String, dynamic> toMap() => {
+    'nik': nik,
+    'nama': nama,
+    'namaLower': nama.toLowerCase(),
+    'divisi': divisi,
+    'gajiPokok': gajiPokok,
+    'aktif': aktif,
+    'tanggalMasuk': Timestamp.fromDate(tanggalMasuk),
+    'skills': skills,
+  };
 }

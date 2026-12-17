@@ -1,8 +1,10 @@
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../services/auth_service.dart';
 import 'profil_page.dart';
+import 'dokumen_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -11,6 +13,7 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final menu = <(IconData, String, Widget)>[
       (Icons.person, 'Profil Saya', const ProfilPage()),
+      (Icons.folder_open, 'Dokumen Saya', const DokumenPage()),
     ];
 
     return Scaffold(
@@ -30,7 +33,9 @@ class HomePage extends StatelessWidget {
             stream: FirebaseAuth.instance.userChanges(),
             builder: (context, snap) {
               return ListTile(
-                leading: const CircleAvatar(child: Icon(Icons.person)),
+                leading: const CircleAvatar(
+                  child: Icon(Icons.person),
+                ),
                 title: Text('Halo, ${snap.data?.displayName ?? '-'}'),
                 subtitle: Text(snap.data?.email ?? ''),
               );

@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../services/auth_service.dart';
+import '../widgets/foto_profil_uploader.dart';
 
 class ProfilPage extends StatelessWidget {
   const ProfilPage({super.key});
@@ -59,20 +60,10 @@ class ProfilPage extends StatelessWidget {
             return const SizedBox.shrink();
           }
 
-          final foto = user.photoURL;
-
           return ListView(
             padding: const EdgeInsets.all(24),
             children: [
-              Center(
-                child: CircleAvatar(
-                  radius: 56,
-                  backgroundImage: foto != null ? NetworkImage(foto) : null,
-                  child: foto == null
-                      ? const Icon(Icons.person, size: 56)
-                      : null,
-                ),
-              ),
+              Center(child: FotoProfilUploader(user: user)),
               const SizedBox(height: 16),
               ListTile(
                 leading: const Icon(Icons.badge_outlined),
